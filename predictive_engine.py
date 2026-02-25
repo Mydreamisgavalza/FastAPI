@@ -3,6 +3,7 @@ from pydantic import BaseModel
 import pandas as pd
 import joblib
 from src.xxx import *
+import psutil
 '''
 uvicorn으로 서버를 올리고  fastAPI를 통해 유해유무와 정답확률을 반환하는 파일입니다
 '''
@@ -42,8 +43,13 @@ def predict(url) :
 
     return {
         "pred" : pred,
-        "collect_probability" : collect_probability[0][0]
+        "collect_probability" : collect_probability[0][1] * 100
     }
 
 
 
+@app.get("/runtime")
+def runtime():
+    cpu = psutil.cpu_percent(interval=0.3)
+    mem = psutil.virtual_memory().percent
+    return {"cpu": round(cpu, 1), "memory": round(mem, 1)}
