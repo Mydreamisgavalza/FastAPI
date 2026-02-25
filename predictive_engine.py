@@ -5,7 +5,7 @@ import joblib
 from src.xxx import *
 import psutil
 '''
-uvicorn으로 서버를 올리고  fastAPI를 통해 유해유무와 정답확률을 반환하는 파일입니다
+uvicorn으로 서버를 올리고  fastAPI를 통해 유해유무와 정답확률을 반환
 '''
 app = FastAPI()
 
@@ -47,7 +47,7 @@ def predict(url) :
     }
 
 
-
+#cpu와 mem의 상태를 반환하는 함수
 @app.get("/runtime")
 def runtime():
     cpu = psutil.cpu_percent(interval=0.3)
