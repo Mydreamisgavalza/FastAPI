@@ -47,6 +47,7 @@ def predict(url) :
     }
 
 
+
 @app.get("/runtime")
 def runtime():
     cpu = psutil.cpu_percent(interval=0.3)
